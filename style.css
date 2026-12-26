@@ -5,7 +5,7 @@
 body {
     background-color:rgb(244, 185, 163);
     color: #362307;
-    font-family: Luminari, fantasy;
+    font-family: Times, "Times New Roman", serif;
     text-align: center;
     padding: 6px 20px 6px 170px;
     margin: 0;
@@ -22,43 +22,10 @@ footer p {
     margin: 4px 0;
 }
 
-
-
-aside {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 150px;
-    height: 100vh;
-    background: #362307;
-    color: #eedbb8;
-    border-right: 4px solid #eedbb8;
-    padding: 24px 14px;
-    text-align: left;
-}
-
-aside h2 {
-    margin: 0 0 12px;
-}
- 
-aside a {
-    display: block;
-    margin-top: 6px;
-    padding: 6px 8px;
-    color: #eedbb8;
-    font-weight: bold;
-    text-decoration: none;
-}
-
-aside a:hover {
-    background: #eedbb8;
-    color: #362307;
-}
-
 main {
     position: relative;
     width: 460px;
-    height: 260px;
+    height: 360px;
     margin: 170px auto;
 }
 
@@ -72,12 +39,15 @@ section {
     background-image: url("https://www.transparenttextures.com/patterns/dark-wood.png");
     border: 7px solid #362307;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    border-radius: 12px;
+    pointer-events: none;
 }
 
 .notebook {
+    pointer-events: auto; 
     width: 170px;
     height: 205px;
-    margin: 0 auto;
+    margin: 40px auto 0;
     background-color: #fff0c2;
     border-left: 6px solid #976123;
     padding: 34px 16px 20px 22px;
@@ -121,9 +91,10 @@ ul {
 
 figure img {
     width: 100%;
-    height: 95px;
+    height: 195px;
     object-fit: cover;
     display: block;
+    pointer-events: none;
 }
 
 figcaption {
@@ -147,12 +118,58 @@ figcaption {
 
 .drawer {
     position: absolute;
-    z-index: 1;
+    z-index: 1; 
     padding: 10px;
     background-color: #4a320d;
     border: 4px solid #362307;
     box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.45);
-    transition: transform 0.4s ease;
+    border-radius: 12px;
+    user-select: none;
+    cursor: grab;
+}
+
+.drawer.dragging {
+    cursor: grabbing;
+}
+
+.handle {
+    position: absolute;
+    background: radial-gradient(circle at 35% 35%, #ffdf00, #daa520);
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+    z-index: 5;
+}
+
+.top-handle {
+    top: -26px; 
+    left: 50%;
+    transform: translateX(-50%);
+    width: 44px;
+    height: 22px;
+    border-radius: 22px 22px 0 0;
+    border: 2px solid #8b6508;
+    border-bottom: none;
+}
+
+.left-handle {
+    left: -26px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 22px;
+    height: 44px;
+    border-radius: 22px 0 0 22px;
+    border: 2px solid #8b6508;
+    border-right: none;
+}
+
+.right-handle {
+    right: -26px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 22px;
+    height: 44px;
+    border-radius: 0 22px 22px 0;
+    border: 2px solid #8b6508;
+    border-left: none;
 }
 
 #top-drawer {
@@ -163,19 +180,20 @@ figcaption {
     padding-top: 30px;
 }
 
-#top-drawer:hover {
-    transform: translateY(-160px);
-}
-
 #left-drawer {
     top: 32px;
     left: -17px;
     width: 220px;
-    height: 210px;
+    height: 310px;
     padding-left: 30px;
     padding-right: 32px;
 }
 
-#left-drawer:hover {
-    transform: translateX(-165px);
+#right-drawer {
+    top: 40px;
+    right: -17px;
+    width: 220px;
+    height: 230px;
+    padding-left: 32px;
+    padding-right: 30px;
 }

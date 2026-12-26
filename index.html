@@ -8,11 +8,13 @@
 </head>
 <body>
     <header>
-        <h1>interactive secret desk</h1>
+        <h1>virtual desk</h1>
     </header>
 
     <main>
-        <div class="drawer" id="top-drawer">
+        <!-- Data attributes dictate max drag distance, handles are added back -->
+        <div class="drawer" id="top-drawer" data-axis="y" data-min="-160" data-max="0">
+            <div class="handle top-handle"></div>
             <article>
                 <h2>short list of things i love</h2>
                 <ul>
@@ -25,33 +27,34 @@
             </article>
         </div>
 
-        <div class="drawer" id="left-drawer">
+        <div class="drawer" id="left-drawer" data-axis="x" data-min="-175" data-max="0">
+            <div class="handle left-handle"></div>
             <figure>
                 <img src="us.png" alt="we could be here">
-                <figcaption>i imagine we're here at 2am</figcaption>
+                <figcaption>i imagine we're on a walk at 2am</figcaption>
             </figure>
-            <p class="song"><a href="https://open.spotify.com/playlist/0zpLI8DPjaX3mgd5BBzwBz" target="_blank" rel="noopener">my favorite song, now</a></p>
+            <p class="song"><a href="https://open.spotify.com/playlist/0zpLI8DPjaX3mgd5BBzwBz" target="_blank" rel="noopener">soundtrack</a></p>
+        </div>
+
+        <div class="drawer" id="right-drawer" data-axis="x" data-min="0" data-max="165">
+            <div class="handle right-handle"></div>
+            <article>
+                <h2>hope is the thing with feathers</h2>
+                <p>hope is the thing with feathers</p>
+                <p>that perches in the soul</p>
+                <p>and sings the tune without the words</p>
+                <p>and never stops at all</p>
+            </article>
         </div>
 
         <section>
             <div class="notebook">
-                <h2>shhhhhh... </h2>
-                <p>open all drawers for secrets</p>
+                <h2>Notebook </h2>
+                <p>of unimportant things</p>
             </div>
-
-            <aside>
-                <h2>desks</h2>
-                <nav>
-                    <a href="index.html">desk 1</a>
-                    <a href="desk2.html">desk 2</a>
-                </nav>
-            </aside>
-
-            <footer>
-                <p>made with lots of love by chloe</p>
-            </footer>
         </section>
     </main>
-    
+
+    <script src="script.js"></script>
 </body>
 </html>
